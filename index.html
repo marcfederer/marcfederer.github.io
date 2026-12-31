@@ -571,6 +571,57 @@
       text-align: center;
     }
 
+    /* ---------- Additions: publication list by year ---------- */
+
+    .pub-years {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      column-gap: 32px;
+      max-width: 900px;
+    }
+
+    .pub-year {
+      padding-top: 17px;
+      font-weight: 400;
+      color: var(--muted);
+      border-top: 1px solid var(--rule);
+    }
+
+    .pub-group {
+      list-style: none;
+      border-top: 1px solid var(--rule);
+    }
+
+    .pub-year:first-child,
+    .pub-year:first-child + .pub-group { border-top: none; }
+
+    .pub-group li {
+      position: relative;
+      padding: 14px 0 14px 40px;
+      counter-increment: pub -1;
+    }
+
+    .pub-group li + li { border-top: 1px solid var(--rule); }
+
+    .pub-group li::before {
+      content: counter(pub) ".";
+      position: absolute;
+      left: 0;
+      top: 17px;
+      font-family: var(--mono);
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    .pubs-more { margin-top: 32px; }
+
+    @media (max-width: 720px) {
+      .pub-years { grid-template-columns: 1fr; }
+      .pub-year { padding-top: 22px; }
+      .pub-year:first-child { padding-top: 0; }
+      .pub-years .pub-group { border-top: none; }
+    }
+
     /* ---------- Tablet & mobile ---------- */
 
     @media (max-width: 860px) {
@@ -619,8 +670,8 @@
       <nav class="links" aria-label="Main">
         <a href="#about">About</a>
         <a href="#research">Research</a>
-        <a href="https://scholar.google.com/citations?user=KDFjZe8AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Publications</a>
-        <a href="#cv">CV</a>
+        <a href="#publications">Publications</a>
+        <a href="cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -698,20 +749,17 @@
       <h2 class="intro-title">About</h2>
       <img class="intro-photo" src="photo.jpg" alt="Marc Federer">
       <div class="intro-text">
+
         <p class="subtitle">
-          Much of the weather in the midlatitudes, including heavy rain, windstorms and prolonged cold or warm spells, is caused by large weather systems such as cyclones. Together, these systems also carry heat and moisture towards the poles and shape the jet stream. How they will respond to a warmer climate remains uncertain, which limits our ability to project regional climate change.
+          I study the dynamics of midlatitude weather systems and how they shape the large-scale circulation of the atmosphere. My interests span Rossby wave breaking, moisture and diabatic processes in the storm tracks, and the atmospheric energy cycle. The aim is a process-based understanding of high-impact weather, its predictability and its response to a warming climate.
         </p>
 
         <p class="subtitle">
-          I study the physics of these weather systems and how they shape the circulation of the atmosphere as a whole. A focus of my research is the heat released when water vapour condenses in rising air, and how it strengthens storms and alters the jet stream. I use observation-based datasets and model simulations to identify the processes involved and how they may change with warming.
-        </p>
-
-        <p class="subtitle">
-          I am a Postdoctoral Fellow at MIT, working with Talia Tamarin-Brodsky. I received my PhD from ETH Zurich. Previously, I worked in the energy sector on weather-related risk.
+          I hold an SNSF Postdoc.Mobility Fellowship at MIT, where I am hosted in the group of Talia Tamarin-Brodsky. I received my PhD from ETH Zurich in 2025 and previously worked as a meteorologist in the energy sector.
         </p>
 
         <p class="research-keywords mono">
-          Storm tracks · Diabatic heating · Extreme weather · Predictability
+          Storm tracks · Rossby wave breaking · Diabatic heating · Predictability
         </p>
 
         <div class="quick-links">
@@ -742,17 +790,11 @@
             <div class="theme-num mono">01 — Moisture</div>
             <h3>Moisture and the midlatitude storm tracks</h3>
             <p>
-              Latent heat release in ascending moist air intensifies extratropical cyclones and modifies the upper-level flow, including Rossby wave propagation and breaking. This coupling between moisture and dynamics is a source of uncertainty in numerical weather prediction and contributes to the spread among climate models in projected storm track changes.
+              I study how moisture couples to the dynamics of the midlatitude storm tracks. Latent heat release in warm conveyor belts intensifies extratropical cyclones and modifies the upper-level flow, including Rossby wave propagation and breaking. This coupling is a source of uncertainty in numerical weather prediction and in projected storm track changes.
             </p>
             <p>
-              At MIT, together with Talia Tamarin-Brodsky, I study how the storm tracks supply moisture to warm conveyor belt ascent and how the resulting latent heating shapes the observed circulation. A further aim is to understand how these relationships arise and how they may change in a warmer climate.
+              At MIT, I work on how the storm tracks supply this moisture, how the resulting latent heating shapes the circulation, and how these relationships may change in a warmer climate, in collaboration with Talia Tamarin-Brodsky.
             </p>
-
-            <div class="project-label mono">Current projects</div>
-            <ul class="project-list">
-              <li>Diabatic heating and Rossby wave breaking</li>
-              <li>Moisture sources of latent heat release in the storm tracks</li>
-            </ul>
           </div>
         </div>
 
@@ -798,10 +840,10 @@
             <div class="theme-num mono">02 — Energy</div>
             <h3>Atmospheric energy cycle</h3>
             <p>
-              The general circulation is maintained by the conversion of available potential energy (APE) into kinetic energy. In the midlatitudes, a large part of this conversion takes place within individual baroclinic eddies rather than as a smooth, zonal-mean process.
+              I am interested in the role of individual weather systems in the atmospheric energy cycle. The general circulation is maintained by the conversion of available potential energy (APE) into kinetic energy, and in the midlatitudes a large part of this conversion takes place within individual baroclinic eddies rather than as a smooth, zonal-mean process.
             </p>
             <p>
-              During my PhD at ETH Zurich, I used a local formulation of APE to study these conversions over the life cycle of extratropical cyclones. In ERA5, this perspective shows that hemispheric APE can decrease by up to 10% within a few days, driven by intense baroclinic conversion in a single storm track. Such events are relevant for storm track variability, extreme cyclones and subseasonal predictability.
+              In my PhD at ETH Zurich, I used a local formulation of APE to study these conversions over the life cycle of extratropical cyclones. This perspective shows that intense baroclinic conversion in a single storm track can markedly deplete hemispheric APE within a few days, with implications for storm track variability, extreme cyclones and subseasonal predictability.
             </p>
           </div>
         </div>
@@ -825,7 +867,7 @@
                 </a>
               </div>
               <div class="tp-meta"><strong>M Federer</strong>, L Papritz, M Sprenger, CM Grams</div>
-              <div class="tp-venue">Weather and Climate Dynamics · 2025</div>
+              <div class="tp-venue">Weather and Climate Dynamics · 2025 · Editor's Choice</div>
             </li>
             <li>
               <div class="tp-title">
@@ -861,10 +903,10 @@
             <div class="theme-num mono">03 — Extremes</div>
             <h3>Extreme weather and predictability</h3>
             <p>
-              Persistent blocking, cyclone clustering and heavy precipitation have large societal impacts and remain difficult to predict and to represent in climate models. My interest here is in the underlying dynamics, including the role of air–sea interaction and the response of these events to warming.
+              A further interest is the dynamics and predictability of high-impact weather, such as persistent blocking, cyclone clustering and heavy precipitation, and how these events respond to warming. They have large societal impacts and remain difficult to predict and to represent in climate models.
             </p>
             <p>
-              I contributed to studies of the February 2019 European blocking episode and its link to air–sea interaction over the Gulf Stream, and of Storm Boris (September 2024) in the current and a future climate. I have also worked in the private sector on weather-related risk in energy and commodity markets.
+              I have contributed to studies of the February 2019 European blocking episode and of Storm Boris (September 2024) in the current and a future climate. Before my PhD, I worked in the private sector on weather-related risk in energy and commodity markets.
             </p>
           </div>
         </div>
@@ -875,7 +917,7 @@
             <li>
               <div class="tp-title">
                 <a href="https://doi.org/10.5194/wcd-7-65-2026" target="_blank" rel="noopener noreferrer">
-                  Storm Boris (2024) in the current and future climate: a dynamics-centered contextualization
+                  Storm Boris (2024) in the current and future climate: a dynamics-centered contextualization, and some lessons learnt
                 </a>
               </div>
               <div class="tp-meta">J Riboldi, R Noyelle, E Agayar, H Binder, <strong>M Federer</strong>, K Hartmuth, M Sprenger, I Thurnherr, S Vishnupriya</div>
@@ -895,29 +937,96 @@
       </div>
     </section>
 
-    <section id="cv">
+    <section id="publications">
       <hr class="section-rule">
-      <h2>CV</h2>
+      <h2>Publications</h2>
 
-      <p class="cv-intro">
-        I work with <a href="https://taliatamarin.wixsite.com/taliatamarin">Talia Tamarin-Brodsky</a> at MIT, funded by a Postdoc.Mobility fellowship from the Swiss National Science Foundation. I obtained my PhD at ETH Zurich with Lukas Papritz, Michael Sprenger and <a href="https://iac.ethz.ch/group/atmospheric-dynamics.html">Heini Wernli</a>.
-      </p>
+      <!-- Numbered newest first. When a paper is added, raise the number in counter-reset by one (number of papers + 1). -->
+      <div class="pub-years" style="counter-reset: pub 8;">
 
-      <div class="cv-grid">
-        <div class="cv-year mono">2025–present</div>
-        <div class="cv-entry">
-          <strong>Postdoctoral Fellow</strong>, MIT, Department of Earth, Atmospheric, and Planetary Sciences.
-          Advisor: Talia Tamarin-Brodsky. Funded by SNSF Postdoc.Mobility.
-        </div>
+        <h3 class="pub-year mono">In review</h3>
+        <ol class="pub-group">
+          <li>
+            <div class="tp-title">
+              <a href="https://doi.org/10.5194/egusphere-2026-5486" target="_blank" rel="noopener noreferrer">
+                How the North Atlantic storm track builds the moisture supply to warm conveyor belt ascent
+              </a>
+            </div>
+            <div class="tp-meta"><strong>M Federer</strong>, T Tamarin-Brodsky</div>
+            <div class="tp-venue">Weather and Climate Dynamics</div>
+          </li>
+        </ol>
 
-        <div class="cv-year mono">2021–2025</div>
-        <div class="cv-entry">
-          <strong>PhD in Atmospheric and Climate Science</strong>, ETH Zurich.
-          Advisors: Lukas Papritz, Michael Sprenger, Heini Wernli.
-        </div>
+        <h3 class="pub-year mono">2026</h3>
+        <ol class="pub-group">
+          <li>
+            <div class="tp-title">
+              <a href="https://doi.org/10.1038/s41612-026-01435-3" target="_blank" rel="noopener noreferrer">
+                Linking warm conveyor belts to the TEM circulation in Northern Hemisphere midlatitude winter
+              </a>
+            </div>
+            <div class="tp-meta">Y Hwang, C Yoo, S Lee, M Sprenger, <strong>M Federer</strong></div>
+            <div class="tp-venue">npj Climate and Atmospheric Science</div>
+          </li>
+          <li>
+            <div class="tp-title">
+              <a href="https://doi.org/10.1029/2025GL119424" target="_blank" rel="noopener noreferrer">
+                Collapses of hemispheric available potential energy
+              </a>
+            </div>
+            <div class="tp-meta"><strong>M Federer</strong>, S Le May, M Sprenger, L Papritz</div>
+            <div class="tp-venue">Geophysical Research Letters</div>
+          </li>
+          <li>
+            <div class="tp-title">
+              <a href="https://doi.org/10.5194/wcd-7-65-2026" target="_blank" rel="noopener noreferrer">
+                Storm Boris (2024) in the current and future climate: a dynamics-centered contextualization, and some lessons learnt
+              </a>
+            </div>
+            <div class="tp-meta">J Riboldi, R Noyelle, E Agayar, H Binder, <strong>M Federer</strong>, K Hartmuth, M Sprenger, I Thurnherr, S Vishnupriya</div>
+            <div class="tp-venue">Weather and Climate Dynamics</div>
+          </li>
+        </ol>
+
+        <h3 class="pub-year mono">2025</h3>
+        <ol class="pub-group">
+          <li>
+            <div class="tp-title">
+              <a href="https://doi.org/10.5194/wcd-6-211-2025" target="_blank" rel="noopener noreferrer">
+                Synoptic perspective on the conversion and maintenance of local available potential energy in extratropical cyclones
+              </a>
+            </div>
+            <div class="tp-meta"><strong>M Federer</strong>, L Papritz, M Sprenger, CM Grams</div>
+            <div class="tp-venue">Weather and Climate Dynamics · Editor's Choice</div>
+          </li>
+        </ol>
+
+        <h3 class="pub-year mono">2024</h3>
+        <ol class="pub-group">
+          <li>
+            <div class="tp-title">
+              <a href="https://doi.org/10.1175/JAS-D-23-0138.1" target="_blank" rel="noopener noreferrer">
+                On the local available potential energy perspective of baroclinic wave development
+              </a>
+            </div>
+            <div class="tp-meta"><strong>M Federer</strong>, L Papritz, M Sprenger, CM Grams, M Wenta</div>
+            <div class="tp-venue">Journal of the Atmospheric Sciences</div>
+          </li>
+          <li>
+            <div class="tp-title">
+              <a href="https://doi.org/10.5194/wcd-5-181-2024" target="_blank" rel="noopener noreferrer">
+                Linking Gulf Stream air–sea interactions to the exceptional blocking episode in February 2019: a Lagrangian perspective
+              </a>
+            </div>
+            <div class="tp-meta">M Wenta, CM Grams, L Papritz, <strong>M Federer</strong></div>
+            <div class="tp-venue">Weather and Climate Dynamics</div>
+          </li>
+        </ol>
       </div>
 
-      <a class="cv-link" href="cv.pdf" target="_blank" rel="noopener noreferrer">Download full CV</a>
+      <p class="pubs-more">
+        <a class="cv-link" href="https://scholar.google.com/citations?user=KDFjZe8AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      </p>
     </section>
 
     <section id="contact">
